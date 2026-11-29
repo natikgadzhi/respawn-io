@@ -1,3 +1,4 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 // Remark plugins
@@ -81,8 +82,9 @@ export default defineConfig({
     ogImagesIntegration(),
   ],
   markdown: {
-    remarkPlugins,
-    rehypePlugins,
+    // Astro 7 defaults to the Sätteri processor; our remark/rehype plugins
+    // need the unified one.
+    processor: unified({ remarkPlugins, rehypePlugins }),
     // Use Astro's built-in Shiki syntax highlighting
     syntaxHighlight: {
       type: "shiki",
