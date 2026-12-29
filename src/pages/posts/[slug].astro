@@ -44,7 +44,7 @@ function formatDate(date: Date): string {
 }
 ---
 
-<BaseLayout title={postTitle} description={description} ogImage={ogImageUrl} ogType="article">
+<BaseLayout title={postTitle} description={description} ogImage={ogImageUrl} article={{ published: post.data.created, modified: post.data.modified }}>
   <article
     class="prose prose-quoteless max-w-none mb-24
       prose-li:leading-relaxed
@@ -91,13 +91,13 @@ function formatDate(date: Date): string {
 
     <div>
       Originally published on&nbsp;
-      {formatDate(post.data.created)}.
+      <time datetime={post.data.created.toISOString()}>{formatDate(post.data.created)}</time>.
     </div>
     {
       post.data.created.getTime() !== post.data.modified.getTime() && (
         <div>
           Last update on&nbsp;
-          {formatDate(post.data.modified)}.
+          <time datetime={post.data.modified.toISOString()}>{formatDate(post.data.modified)}</time>.
         </div>
       )
     }

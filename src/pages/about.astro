@@ -13,7 +13,7 @@ if (!aboutPage) {
 const { Content } = await render(aboutPage);
 ---
 
-<BaseLayout title={config.title} description={config.meta.description}>
+<BaseLayout title={`About ${config.author.name}`} description={config.meta.description}>
     <article
         class="prose prose-quoteless max-w-none mb-24
       prose-li:leading-relaxed

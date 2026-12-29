@@ -4,7 +4,7 @@ excerpt: Saying "No" is extremely valuable. But not just for you — for your te
 created: 2023-08-05
 modified: 2023-08-05
 draft: false
-meta_description: "Why saying no as an engineering leader creates more value than saying yes. How to delegate effectively, protect your time, and grow your team through strategic rejection."
+meta_description: "Why saying no as an engineering leader creates more value than saying yes. How to delegate effectively, protect your time, and grow your team."
 meta_keywords: "engineering manager time management, saying no leadership, delegation engineering teams, manager burnout prevention, strategic leadership, engineering productivity, effective delegation, work life balance engineering"
 tags:
   - engineering-leadership
