@@ -3,6 +3,7 @@ import * as path from "node:path";
 import type { AstroIntegration, AstroIntegrationLogger } from "astro";
 import matter from "gray-matter";
 import { chromium } from "playwright";
+import { config } from "../blog.config.ts";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -36,7 +37,11 @@ function escapeHtml(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function generateHTML(post: PostData, showExcerpt: boolean, showURL: boolean): string {
+function generateHTML(
+  post: Pick<PostData, "formattedTitle" | "rawExcerpt" | "absoluteURL">,
+  showExcerpt: boolean,
+  showURL: boolean,
+): string {
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -156,6 +161,17 @@ async function generateOGImages(dir: URL, logger: AstroIntegrationLogger) {
 
   const page = await browser.newPage();
   await page.setViewportSize({ width: WIDTH, height: HEIGHT });
+
+  // Fallback for pages without an image of their own (home, daily notes, tags).
+  await page.setContent(
+    generateHTML(
+      { formattedTitle: config.title, rawExcerpt: config.description, absoluteURL: "respawn.io" },
+      true,
+      true,
+    ),
+    { waitUntil: "networkidle" },
+  );
+  await page.screenshot({ type: "png", path: path.join(distOutputDir, "default.png") });
 
   let generated = 0;
   let skipped = 0;

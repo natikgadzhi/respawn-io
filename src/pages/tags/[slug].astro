@@ -1,11 +1,11 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
-import { config } from "../../../blog.config";
 import DailyList from "../../components/DailyList.astro";
 import PostsList from "../../components/PostsList.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { sortDailyByDate, sortPostsByDate } from "../../lib/content-utils";
+import { getTagDescription } from "../../lib/seo";
 
 // Get all unique tags from posts and dailies
 export const getStaticPaths = (async () => {
@@ -48,8 +48,9 @@ if (!tag && posts.length === 0 && dailies.length === 0) {
 }
 
 const tagTitle = tag ? tag.data.title : slug;
-const pageTitle = `#${tagTitle}`;
-const description = tag?.data.description || `Posts tagged with #${tagTitle} in ${config.title}`;
+const pageTitle = `Posts tagged #${tagTitle}`;
+const taggedTitles = [...posts, ...dailies].flatMap(({ data }) => data.title ?? []);
+const description = tag?.data.description || getTagDescription(tagTitle, taggedTitles);
 
 let TagContent: Awaited<ReturnType<typeof render>>["Content"] | undefined;
 if (tag) {

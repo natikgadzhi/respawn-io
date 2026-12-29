@@ -17,7 +17,7 @@ if (!tags || tags.length === 0) {
   {tags.map((tag) => (
     <a
       href={`/tags/${tag.toLowerCase()}`}
-      class="text-ink hover:text-accent underline-offset-4 hover:underline pr-3"
+      class="text-ink hover:text-accent underline-offset-4 hover:underline pr-3 py-1"
     >
       {tag}
       {showCounts && counts[tag] && (

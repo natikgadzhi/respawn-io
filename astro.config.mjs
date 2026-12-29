@@ -13,6 +13,7 @@ import { config } from "./blog.config.ts";
 import ogImagesIntegration from "./scripts/og-images-integration.ts";
 // Rehype plugins
 import rehypeExcalidraw from "./src/lib/rehypeExcalidraw.ts";
+import rehypeTaskLabels from "./src/lib/rehypeTaskLabels.ts";
 import remarkDek from "./src/lib/remarkDek.ts";
 import remarkMark from "./src/lib/remarkMark.ts";
 
@@ -40,6 +41,7 @@ const remarkPlugins = [
 ];
 
 const rehypePlugins = [
+  rehypeTaskLabels,
   [
     // Wrap rehypeMermaid so a missing Playwright browser (local dev, CI before install)
     // degrades gracefully instead of crashing the build.
