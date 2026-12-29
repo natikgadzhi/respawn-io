@@ -9,8 +9,8 @@ import { sortDailyByDate, sortPostsByDate } from "../../lib/content-utils";
 
 // Get all unique tags from posts and dailies
 export const getStaticPaths = (async () => {
-  const allPosts = await getCollection("posts");
-  const allDaily = await getCollection("daily");
+  const allPosts = await getCollection("posts", ({ data }) => !data.draft);
+  const allDaily = await getCollection("daily", ({ data }) => !data.draft);
   const allTags = await getCollection("tags");
 
   const postTags = allPosts.flatMap((post) => post.data.tags || []).map((tag) => tag.toLowerCase());
@@ -33,11 +33,11 @@ const tag = allTags.find((t) => t.id === slug);
 const tagName = tag ? tag.data.title.toLowerCase() : slug;
 
 // Get posts with this tag
-const allPosts = await getCollection("posts");
+const allPosts = await getCollection("posts", ({ data }) => !data.draft);
 const posts = sortPostsByDate(allPosts.filter((post) => post.data.tags?.map((t) => t.toLowerCase()).includes(tagName)));
 
 // Get dailies with this tag
-const allDaily = await getCollection("daily");
+const allDaily = await getCollection("daily", ({ data }) => !data.draft);
 const dailies = sortDailyByDate(
   allDaily.filter((daily) => daily.data.tags?.map((t) => t.toLowerCase()).includes(tagName)),
 );
